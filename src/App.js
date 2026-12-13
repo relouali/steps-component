@@ -9,18 +9,18 @@ export default function App() {
   const [step, setStep] = useState(1);
 
   function handlePrevious() {
-    if (step > 1) setStep(step - 1);
+    if (step > 1) setStep((curr) => curr - 1);
   }
 
   function handleNext() {
-    if (step < 3) setStep(step + 1);
+    if (step < 3) setStep((curr) => curr + 1);
   }
 
   const [modalIsOpen, setModalIsOpen] = useState(true);
 
   return (
     <>
-      <button className="close" onClick={() => setModalIsOpen(!modalIsOpen)}>
+      <button className="close" onClick={() => setModalIsOpen((curr) => !curr)}>
         &times;
       </button>
       {modalIsOpen && (
@@ -52,6 +52,3 @@ export default function App() {
     </>
   );
 }
-
-function Profile({ user, isLoading }: Props) 
-{  // 1. Whole component changes: early return  if (isLoading) return <Spinner />;  if (!user) return <p>User not found</p>;  return (    <div>      <h1>{user.name}</h1>      {/* 2. A or B: ternary */}      {user.isOnline ? <span>Online</span> : <span>Offline</span>}      {/* 3. A or nothing: && */}      {user.isAdmin && <AdminBadge />}    </div>  );}
